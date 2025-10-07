@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Study Materials</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .header h3{
+            color: #000000;
+        }
+
+        .admin-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .breadcrumb {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .breadcrumb-item {
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .breadcrumb-item:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: #6c757d;
+            margin: 0 5px;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .file-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            color: #333;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .file-card:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .admin-btn {
+                position: static;
+                margin-top: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 BIT SEM EXAM PREP MATERIAL</h1>
+            <p >Access PYQ, Notes & CT Papers</p>
+            <h3>Disclaimer: This is not the official website of BIT Durg neither associated with it</h3>
+            <button class="admin-btn" onclick="showAdminLogin()">Admin Login</button>
+        </div>
+
+        <div class="breadcrumb" id="breadcrumb"></div>
+
+        <div class="content" id="content"></div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn" onclick="login()">Login</button>
+            <button class="btn btn-secondary" onclick="closeModal('loginModal')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <h2>Upload File</h2>
+            <div class="form-group">
+                <label>Branch</label>
+                <select id="uploadBranch"></select>
+            </div>
+            <div class="form-group">
+                <label>Semester</label>
+                <select id="uploadSemester"></select>
+            </div>
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="uploadSubject" placeholder="Enter subject name">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="uploadCategory">
+                    <option value="PYQ">PYQ</option>
+                    <option value="Notes">Notes</option>
+                    <option value="CT Papers">CT Papers</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>File Name</label>
+                <input type="text" id="uploadFileName" placeholder="e.g., 2023 PYQ">
+            </div>
+            <div class="form-group">
+                <label>File (PDF)</label>
+                <input type="file" id="uploadFile" accept=".pdf">
+            </div>
+            <button class="btn" onclick="uploadFile()">Upload</button>
+            <button class="btn btn-secondary" onclick="closeModal('uploadModal')">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Data structure stored in memory
+        let data = {
+            branches: {
+                'Computer Engineering': {
+                    semesters: {
+                        'Semester 1': {
+                            subjects: {
+                                'Mathematics I': {
+                                    'PYQ': [],
+                                    'Notes': [],
+                                    'CT Papers': []
+                                },
+                                'Physics': {
+                                    'PYQ': [],
+                                    'Notes': [],
+                                    'CT Papers': []
+                                }
+                            }
+                        },
+                        'Semester 2': {
+                            subjects: {}
+                        }
+                    }
+                },
+                'Electronics Engineering': {
+                    semesters: {
+                        'Semester 1': {
+                            subjects: {}
+                        }
+                    }
+                },
+                'Mechanical Engineering': {
+                    semesters: {
+                        'Semester 1': {
+                            subjects: {}
+                        }
+                    }
+                },
+                'Civil Engineering': {
+                    semesters: {
+                        'Semester 1': {
+                            subjects: {}
+                        }
+                    }
+                }
+            }
+        };
+
+        let isAdmin = false;
+        let currentPath = [];
+
+        function showAdminLogin() {
+            if (isAdmin) {
+                document.getElementById('uploadModal').classList.add('active');
+                populateUploadForm();
+            } else {
+                document.getElementById('loginModal').classList.add('active');
+            }
+        }
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'admin' && password === '1234') {
+                isAdmin = true;
+                closeModal('loginModal');
+                alert('Login successful! You can now upload files.');
+                document.querySelector('.admin-btn').textContent = 'Upload Files';
+            } else {
+                alert('Invalid credentials!');
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function populateUploadForm() {
+            const branchSelect = document.getElementById('uploadBranch');
+            const semesterSelect = document.getElementById('uploadSemester');
+            
+            branchSelect.innerHTML = '<option value="">Select Branch</option>';
+            Object.keys(data.branches).forEach(branch => {
+                branchSelect.innerHTML += `<option value="${branch}">${branch}</option>`;
+            });
+
+            branchSelect.onchange = () => {
+                const branch = branchSelect.value;
+                semesterSelect.innerHTML = '<option value="">Select Semester</option>';
+                if (branch) {
+                    Object.keys(data.branches[branch].semesters).forEach(sem => {
+                        semesterSelect.innerHTML += `<option value="${sem}">${sem}</option>`;
+                    });
+                }
+            };
+        }
+
+        function uploadFile() {
+            const branch = document.getElementById('uploadBranch').value;
+            const semester = document.getElementById('uploadSemester').value;
+            const subject = document.getElementById('uploadSubject').value;
+            const category = document.getElementById('uploadCategory').value;
+            const fileName = document.getElementById('uploadFileName').value;
+            const file = document.getElementById('uploadFile').files[0];
+
+            if (!branch || !semester || !subject || !category || !fileName || !file) {
+                alert('Please fill all fields!');
+                return;
+            }
+
+            // Initialize subject if it doesn't exist
+            if (!data.branches[branch].semesters[semester].subjects[subject]) {
+                data.branches[branch].semesters[semester].subjects[subject] = {
+                    'PYQ': [],
+                    'Notes': [],
+                    'CT Papers': []
+                };
+            }
+
+            // Store file reference (in real scenario, you'd upload to server)
+            const fileData = {
+                name: fileName,
+                file: file.name,
+                uploadDate: new Date().toLocaleDateString()
+            };
+
+            data.branches[branch].semesters[semester].subjects[subject][category].push(fileData);
+
+            alert('File uploaded successfully!');
+            closeModal('uploadModal');
+            
+            // Clear form
+            document.getElementById('uploadFileName').value = '';
+            document.getElementById('uploadFile').value = '';
+            document.getElementById('uploadSubject').value = '';
+        }
+
+        function render() {
+            const content = document.getElementById('content');
+            const breadcrumb = document.getElementById('breadcrumb');
+
+            // Update breadcrumb
+            breadcrumb.innerHTML = '<span class="breadcrumb-item" onclick="navigateTo([])">Home</span>';
+            currentPath.forEach((item, index) => {
+                breadcrumb.innerHTML += '<span class="breadcrumb-separator">›</span>';
+                breadcrumb.innerHTML += `<span class="breadcrumb-item" onclick="navigateTo(${JSON.stringify(currentPath.slice(0, index + 1)).replace(/"/g, '&quot;')})">${item}</span>`;
+            });
+
+            // Render content based on current path
+            if (currentPath.length === 0) {
+                // Show branches
+                content.innerHTML = '<h2 style="color: #667eea; margin-bottom: 20px;">Select Your Branch</h2><div class="grid" id="grid"></div>';
+                const grid = document.getElementById('grid');
+                Object.keys(data.branches).forEach(branch => {
+                    grid.innerHTML += `
+                        <div class="card" onclick="selectBranch('${branch}')">
+                            <h3>🎓 ${branch}</h3>
+                        </div>
+                    `;
+                });
+            } else if (currentPath.length === 1) {
+                // Show semesters
+                const branch = currentPath[0];
+                content.innerHTML = '<h2 style="color: #667eea; margin-bottom: 20px;">Select Semester</h2><div class="grid" id="grid"></div>';
+                const grid = document.getElementById('grid');
+                Object.keys(data.branches[branch].semesters).forEach(sem => {
+                    grid.innerHTML += `
+                        <div class="card" onclick="selectSemester('${sem}')">
+                            <h3>📖 ${sem}</h3>
+                        </div>
+                    `;
+                });
+            } else if (currentPath.length === 2) {
+                // Show subjects
+                const branch = currentPath[0];
+                const semester = currentPath[1];
+                const subjects = data.branches[branch].semesters[semester].subjects;
+                
+                content.innerHTML = '<h2 style="color: #667eea; margin-bottom: 20px;">Select Subject</h2><div class="grid" id="grid"></div>';
+                const grid = document.getElementById('grid');
+                
+                if (Object.keys(subjects).length === 0) {
+                    content.innerHTML = `
+                        <div class="empty-state">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <h3>No subjects available yet</h3>
+                            <p>Admin can add subjects by uploading files</p>
+                        </div>
+                    `;
+                } else {
+                    Object.keys(subjects).forEach(subject => {
+                        grid.innerHTML += `
+                            <div class="card" onclick="selectSubject('${subject}')">
+                                <h3>📚 ${subject}</h3>
+                            </div>
+                        `;
+                    });
+                }
+            } else if (currentPath.length === 3) {
+                // Show categories
+                content.innerHTML = '<h2 style="color: #667eea; margin-bottom: 20px;">Select Category</h2><div class="grid" id="grid"></div>';
+                const grid = document.getElementById('grid');
+                ['PYQ', 'Notes', 'CT Papers'].forEach(category => {
+                    grid.innerHTML += `
+                        <div class="card" onclick="selectCategory('${category}')">
+                            <h3>📄 ${category}</h3>
+                        </div>
+                    `;
+                });
+            } else if (currentPath.length === 4) {
+                // Show files
+                const branch = currentPath[0];
+                const semester = currentPath[1];
+                const subject = currentPath[2];
+                const category = currentPath[3];
+                const files = data.branches[branch].semesters[semester].subjects[subject][category];
+
+                content.innerHTML = `<h2 style="color: #667eea; margin-bottom: 20px;">${category} - ${subject}</h2><div class="grid" id="grid"></div>`;
+                const grid = document.getElementById('grid');
+
+                if (files.length === 0) {
+                    content.innerHTML = `
+                        <div class="empty-state">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            <h3>No files available yet</h3>
+                            <p>Check back later or contact admin</p>
+                        </div>
+                    `;
+                } else {
+                    files.forEach((file, index) => {
+                        grid.innerHTML += `
+                            <div class="file-card" onclick="downloadFile('${file.file}')">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <div class="file-icon">PDF</div>
+                                    <div>
+                                        <div style="font-weight: 600;">${file.name}</div>
+                                        <div style="font-size: 0.85em; color: #6c757d;">Uploaded: ${file.uploadDate}</div>
+                                    </div>
+                                </div>
+                                ${isAdmin ? `<button class="delete-btn" onclick="event.stopPropagation(); deleteFile(${index})">Delete</button>` : ''}
+                            </div>
+                        `;
+                    });
+                }
+            }
+        }
+
+        function navigateTo(path) {
+            currentPath = path;
+            render();
+        }
+
+        function selectBranch(branch) {
+            currentPath = [branch];
+            render();
+        }
+
+        function selectSemester(semester) {
+            currentPath.push(semester);
+            render();
+        }
+
+        function selectSubject(subject) {
+            currentPath.push(subject);
+            render();
+        }
+
+        function selectCategory(category) {
+            currentPath.push(category);
+            render();
+        }
+
+        function downloadFile(fileName) {
+            alert(`Downloading: ${fileName}\n\nNote: In a real scenario, this would download the actual PDF file.`);
+        }
+
+        function deleteFile(index) {
+            if (confirm('Are you sure you want to delete this file?')) {
+                const branch = currentPath[0];
+                const semester = currentPath[1];
+                const subject = currentPath[2];
+                const category = currentPath[3];
+                data.branches[branch].semesters[semester].subjects[subject][category].splice(index, 1);
+                render();
+            }
+        }
+
+        // Initialize
+        render();
+    </script>
+</body>
+</html>

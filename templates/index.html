@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Study Materials</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 BIT SEM EXAM PREP MATERIAL</h1>
+        <p>Access PYQ, Notes & CT Papers</p>
+        <h3>Disclaimer: This is not the official website of BIT Durg</h3>
+        <button class="admin-btn" onclick="showAdminLogin()">Admin Login / Upload</button>
+    </div>
+
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="content" id="content"></div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <h2>Admin Login</h2>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+        <button class="btn" onclick="login()">Login</button>
+        <button class="btn btn-secondary" onclick="closeModal('loginModal')">Cancel</button>
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal" id="uploadModal">
+    <div class="modal-content">
+        <h2>Upload File</h2>
+        <div class="form-group">
+            <label>Branch</label>
+            <select name="Branch" id="uploadBranch">
+              <option value="CSE-AI-DS">CSE-AI-DS</option>
+              <option value="IT">IT</option>
+              <option value="ETC">ETC</option>
+              <option value="EE">EE</option>
+              <option value="EEE">EEE</option>
+              <option value="CIVIL">CIVIL</option>
+              <option value="MECH">MECH</option>
+              <option value="OTHERS">OTHERS</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Semester</label>
+            <select name="Semester" id="uploadSemester">
+              <option value="1st">1st</option>
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+              <option value="4th">4th</option>
+              <option value="5th">5th</option>
+              <option value="6th">6th</option>
+              <option value="7th">7th</option>
+              <option value="8th">8th</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="uploadSubject" placeholder="Enter subject">
+        </div>
+        <div class="form-group">
+            <label>Category</label>
+            <select id="uploadCategory">
+                <option value="PYQ">PYQ</option>
+                <option value="Notes">Notes</option>
+                <option value="CT Papers">CT Papers</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>File (PDF)</label>
+            <input type="file" id="uploadFile" accept=".pdf">
+        </div>
+        <button class="btn" onclick="uploadFile()">Upload</button>
+        <button class="btn btn-secondary" onclick="closeModal('uploadModal')">Cancel</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
